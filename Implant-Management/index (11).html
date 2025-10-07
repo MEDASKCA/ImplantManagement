@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OrthoPod | Implant Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Product+Sans&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Product Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f3f4f6;
+    }
+
+    /* Top navigation */
+    .top-nav {
+      background-color: #556b2f; /* olive green */
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      background: linear-gradient(90deg, #a8bfa1, #6e8c62); /* sage gradient */
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-bar select,
+    .search-bar input {
+      padding: 10px;
+      border: none;
+      outline: none;
+    }
+
+    .search-bar select {
+      background: #e6e6e6;
+      border-top-left-radius: 4px;
+      border-bottom-left-radius: 4px;
+    }
+
+    .search-bar input {
+      flex: 1;
+    }
+
+    .search-bar button {
+      background-color: #2e4c2f; /* navy green */
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-top-right-radius: 4px;
+      border-bottom-right-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Category bar */
+    .category-bar {
+      background-color: #333333; /* dark grey */
+      padding: 8px 10px;
+    }
+
+    .category-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px; /* Reduced gap for better spacing */
+      justify-content: flex-start;
+    }
+
+    .category-item {
+      position: relative;
+    }
+
+    .category-item a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.85rem; /* Reduced font size */
+      padding: 4px 6px; /* Adjusted padding for smaller size */
+      display: block;
+    }
+
+    .category-item:hover .dropdown {
+      display: block;
+    }
+
+    .category-item .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: white;
+      color: black;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 999;
+      min-width: 180px;
+    }
+
+    .category-item .dropdown a {
+      color: black;
+      padding: 10px;
+      display: block;
+      text-decoration: none;
+    }
+
+    .category-item .dropdown a:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Carousel */
+    .carousel {
+      background-color: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .carousel h2 {
+      margin-bottom: 10px;
+    }
+
+    .carousel-images {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .carousel-images img {
+      max-height: 150px;
+      border-radius: 8px;
+    }
+
+    /* Grids below */
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 0 20px 40px;
+    }
+
+    .grid-card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    .grid-card h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .grid-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .grid-card p {
+      font-size: 0.85rem;
+      color: #555;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <nav class="top-nav">
+    <div class="logo">OrthoPod Implant Management</div>
+    <div class="search-bar">
+      <select>
+        <option>All</option>
+        <option>Implants</option>
+        <option>Instruments</option>
+        <option>Systems</option>
+      </select>
+      <input type="text" placeholder="Search implants, suppliers, or systems..."/>
+      <button>🔍</button>
+    </div>
+  </nav>
+
+  <!-- Category Bar -->
+  <nav class="category-bar">
+    <div class="category-links">
+      <div class="category-item"><a href="#">Acumed</a></div>
+      <div class="category-item"><a href="#">Arthrex</a></div>
+      <div class="category-item"><a href="#">ArthroCare</a></div>
+      <div class="category-item"><a href="#">B. Braun</a></div>
+      <div class="category-item"><a href="#">Biedermann</a></div>
+      <div class="category-item"><a href="#">Depuy Synthes</a></div>
+      <div class="category-item"><a href="#">Leda</a></div>
+      <div class="category-item"><a href="#">Lima/Enovis</a></div>
+      <div class="category-item"><a href="#">Lavender Medical</a></div>
+      <div class="category-item"><a href="#">Medacta</a></div>
+      <div class="category-item"><a href="#">Medtronic</a></div>
+      <div class="category-item"><a href="#">Nuvasive</a></div>
+      <div class="category-item"><a href="#">Osteotec</a></div>
+      <div class="category-item"><a href="#">Orthofix</a></div>
+      <div class="category-item"><a href="#">Paragon</a></div>
+      <div class="category-item"><a href="#">Smith & Nephew</a></div>
+      <div class="category-item"><a href="#">Summit Medical</a></div>
+      <div class="category-item"><a href="#">Stryker</a></div>
+      <div class="category-item"><a href="#">Silony Medical</a></div>
+      <div class="category-item"><a href="#">Wright Medical</a></div>
+      <div class="category-item"><a href="#">Zimmer Biomet</a></div>
+    </div>
+  </nav>
+
+  <!-- Training Events Carousel -->
+  <section class="carousel">
+    <h2>Training Events or Workshops</h2>
+    <div class="carousel-images">
+      <img src="https://via.placeholder.com/300x150?text=Trauma+Workshop" alt="Event 1"/>
+      <img src="https://via.placeholder.com/300x150?text=Knee+Implant+Demo" alt="Event 2"/>
+      <img src="https://via.placeholder.com/300x150?text=New+Product+Launch" alt="Event 3"/>
+    </div>
+  </section>
+
+  <!-- Implant Management Sections -->
+  <section class="section-grid">
+    <div class="grid-card">
+      <h3>Missing Implants</h3>
+      <img src="https://via.placeholder.com/250x120" alt="link"/>
+      <p>Items to be replaced or restocked</p>
+    </div>
+
+    <div class="grid-card">
+      <h3>Recently Delivered</h3>
+      <img src="https://via.placeholder.com/250x120" alt="link 2"/>
+      <p>Scanned Items</p>
+    </div>
+
+    <div class="grid-card">
+      <h3>Pending Orders</h3>
+      <img src="https://via.placeholder.com/250x120" alt="PO History"/>
+      <p>Based on historical use</p>
+    </div>
+
+    <div class="grid-card">
+      <h3>Explore by Category</h3>
+      <img src="https://via.placeholder.com/250x120" alt="link 4"/>
+      <p>Trauma, Joints, Spine, etc.</p>
+    </div>
+
+    <div class="grid-card">
+      <h3>Requested items</h3>
+      <img src="https://via.placeholder.com/250x120" alt="link 5"/>
+      <p>View information on loan equipment</p>
+    </div>
+  </section>
+
+</body>
+</html>
